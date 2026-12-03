@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Help Richard Help You</title>
+<meta name="description" content="How to collect and send the logs, load order and other files that a Starfield mod author needs to fix a problem.">
+<style>
+/* ==========================================================================================
+   house style: house.css (2026-11-29)
+   Taken from the Development Hub's style, with one change chosen on 2026-11-29: the menu is
+   240px wide (the hub had 220px). The group label comes from the PMT Guide (".rail .grp").
+   The rules that go with it are in the style guide beside this file (STYLE-GUIDE.md).
+   Keep every comment in this file free of private names, paths and commit hashes: the blocks
+   below are copied, comments and all, into public pages.
+
+   Every site is one self-contained page: copy the blocks a page needs into its <style>; never
+   link to this file. Each block below says which class names and ids the page must use.
+
+   Blocks, in order:
+     1. Theme variables (light, dark by system setting, dark by data-theme)
+     2. Base (box sizing, body text, links, headings, [hidden])
+     3. Layout and menu (.layout, nav.toc, links, edges, lit link, focus, hover, group labels)
+     4. Header (header#top, .eyebrow, h1, .lede, .byline)
+     5. Panels (section.cat, plus tints for tables and code inside panels, plus .card)
+     6. What's new (section.cat.news)
+     7. Footer
+     8. Narrow screens (the menu becomes a row of chips)
+     9. Smooth scrolling (only when the reader allows motion)
+   ========================================================================================== */
+
+
+/* ---- 1. Theme variables ------------------------------------------------------------------
+   Names used by every block below. Light is the default; dark follows the system setting
+   unless the page sets data-theme="light", and data-theme="dark" forces dark.
+   --h is not set here: each panel, card and menu link sets its own hue, e.g. style="--h: 215".
+   --tint-th-* (table heads and code inside panels) is from the worked-example template that
+   Load Order Facts and Scene Hunt share; the hub has no tables, so it has no --tint-th-*. */
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --panel2: #edf0f5; --fg: #1b2130; --muted: #5b6476; --line: #dce0e8; --accent: #2f56c9;
+  --side: #141925; --side-text: #c9cfdb; --side-muted: #7f889b; --side-hover: #232a3a;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, Consolas, monospace;
+  --tint-s: 70%; --tint-l: 95%; --tint-bd-s: 45%; --tint-bd-l: 85%; --tint-th-s: 55%; --tint-th-l: 90%;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
+  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
+  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
+  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
+  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark }
+
+
+/* ---- 2. Base ------------------------------------------------------------------------------
+   Body text is 15px with a line height of 1.6. There are no width caps on text.
+   [hidden] must win over "header, section { display: grid }" below, or sections that a search
+   hides stay on screen (the reference lists found this; keep it on any page that filters). */
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body); }
+a { color: var(--accent); }
+[hidden] { display: none !important; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: 26px; font-weight: 650; }
+h2 { font-size: 21px; font-weight: 650; line-height: 1.3; }
+p { margin: 0; }
+li::marker { color: var(--muted); }
+
+
+/* ---- 3. Layout and menu --------------------------------------------------------------------
+   Markup:
+     <div class="layout">
+       <nav class="toc" aria-label="Sections"><ul>
+         <li><a class="sec" href="#top">Top</a></li>
+         <li class="gap"><a class="sec edge" style="--h: 25" href="#news">What's new</a></li>
+         <li class="grp">Group label</li>
+         <li><a class="sec edge" style="--h: 215" href="#some-id">Section name <span>12</span></a></li>
+         <li><a class="sub edge" style="--h: 215" href="#a-card">An indented link</a></li>
+       </ul></nav>
+       <main> header#top, sections, footer </main>
+     </div>
+   - .edge gives a link its 4px muted edge in the hue --h; give every link but Top an edge (as the hub does).
+   - .active is set by spy.js on the link of the section in view (with aria-current="location").
+   - li.gap adds space above a link; li.grp is a group label (small, muted, uppercase, as in the PMT Guide).
+   - <span> inside a link is a right-aligned count in mono; a.sub is an indented link.
+   - main keeps the 100rem maximum the pages already have.
+   - scroll-margin-top 16px: a page with a sticky search bar raises it on its sections (the
+     reference lists use 76px) and then sets data-spy-line on the menu larger than every
+     scroll-margin-top the page has, the narrow-screen ones included. */
+.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; align-items: start; }
+.toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--side); color: var(--side-text);
+  padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 12px; }
+.toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; }
+.toc li.gap { margin-top: 10px; }
+.toc li.grp { margin: 14px 0 4px 10px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--side-muted); line-height: 1.3; }
+.toc a { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 4px; color: var(--side-text);
+  text-decoration: none; font-size: 14px; line-height: 1.3; }
+.toc a.sub { padding-left: 20px; }
+.toc a span { color: var(--side-muted); font: 12px var(--mono); }
+.toc a:hover, .toc a:focus-visible { background: var(--side-hover); color: #fff; }
+.toc a.active { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
+.toc a.active:hover { background: rgba(255,255,255,.18); }
+.toc a.edge { box-shadow: inset 4px 0 0 hsl(var(--h) 30% 32%); }
+/* after .active, so focus always shows on the lit link too; light blue in both themes, since the menu is dark in both */
+.toc a:focus-visible { outline: 2px solid #8ea6ff; outline-offset: 1px; }
+main { max-width: 100rem; display: grid; gap: 28px; min-width: 0;
+  padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header, section { display: grid; gap: 12px; min-width: 0; scroll-margin-top: 16px; }
+
+
+/* ---- 4. Header -----------------------------------------------------------------------------
+   Markup: <header id="top"> <p class="eyebrow">build line</p> <h1>Title</h1> <p class="lede">...</p>
+   <p class="byline">By ...</p> <p class="byline">hub line</p> (stat tiles stay as the page has them) </header> */
+header p { color: var(--muted); }
+.eyebrow { font: 12.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .02em; }
+.lede { font-size: 16px; }
+.byline { font-size: 14px; }
+
+
+/* ---- 5. Panels -----------------------------------------------------------------------------
+   Explainer sections only (data tables keep their plain frames, user 2026-11-29).
+   Markup: <section id="..." class="cat" style="--h: 215"> <h2>Heading</h2> ... </section>
+   The panel's hue must match its menu link's --h. Lists inside a panel get the house spacing.
+   The table and code lines are the worked-example template's tints, for small
+   tables and code inside an explainer panel; leave them out if a page has neither.
+   .card: a tile inside a panel with a 5px top stripe in the panel's hue (the hub's cards). */
+section.cat { background: hsl(var(--h) var(--tint-s) var(--tint-l)); border: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l));
+  border-radius: 14px; padding: 16px 18px 18px; }
+section.cat > h2 { font-size: 21px; padding-bottom: 6px; border-bottom: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
+section.cat ul { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; }
+section.cat th, section.cat td { border-bottom-color: hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
+section.cat thead th { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
+section.cat code, section.cat pre { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
+section.cat pre code { background: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid hsl(var(--h) 60% 62%);
+  border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
+
+
+/* ---- 6. What's new -------------------------------------------------------------------------
+   Right after the header (after the stat tiles where a page has them). A warm panel, hue 25,
+   with the heading inside it; items newest first, each starting with a bold date.
+   Markup: <section id="news" class="cat news" style="--h: 25"> <h2>What's new</h2>
+     <ul> <li><strong>2026-11-29.</strong> A full sentence about the change.</li> ... </ul> </section>
+   Needs block 5. The id is the page's own (the hub uses "whats-new", the reference lists "news").
+   .news sets hue 25 even if the inline style is left out. */
+section.news { --h: 25; }
+
+
+/* ---- 7. Footer -----------------------------------------------------------------------------
+   Centered, 12px, muted, with a top border; three <p> lines:
+   who made the page (with the YouTube link), the unofficial-page and trademark sentence, and the
+   link to the page's source repo. The exact wording is in the style guide. */
+footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
+
+
+/* ---- 8. Narrow screens ---------------------------------------------------------------------
+   At 860px and below the menu leaves the side and becomes a wrapping row of chips above the page
+   (the hub's breakpoint, the same as the reference lists'). Group labels become a full-width line
+   that starts a new row of chips. The 28px phone title is the sister sites'. */
+@media (max-width: 860px) {
+  .layout { display: block; }
+  .toc { position: static; height: auto; padding: 14px 16px; }
+  .toc ul { display: flex; flex-wrap: wrap; gap: 4px; }
+  .toc li.gap { margin-top: 0; }
+  .toc li.grp { flex-basis: 100%; margin: 6px 0 0 2px; }
+  .toc a.sub { padding-left: 10px; }
+  h1 { font-size: 28px; }
+  section.cat { padding: 14px 12px 16px; }
+}
+
+
+/* ---- 9. Smooth scrolling -------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+
+/* Page-only styles. */
+.frame { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; font-size: 13px; background: var(--panel2); }
+tr:last-child td { border-bottom: 0; }
+code { font: 13px var(--mono); background: var(--panel2); padding: 1px 4px; border-radius: 4px; }
+pre { margin: 0; padding: 10px 12px; overflow-x: auto; border-radius: 8px; border: 1px solid var(--line);
+  font: 13px/1.5 var(--mono); }
+pre code { padding: 0; white-space: pre; }
+pre.wrap code { white-space: pre-wrap; overflow-wrap: anywhere; }
+section.cat ol, section.cat ul { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
+.diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid;
+  gap: 10px; min-width: 0; margin: 0; }
+.diagram figcaption { font-weight: 600; font-size: 14px; }
+.scroll { overflow-x: auto; min-width: 0; }
+.flowsvg svg { display: block; width: 100%; min-width: 760px; height: auto; }
+.flowsvg .b { stroke: var(--line); stroke-width: 1; }
+.flowsvg .b1 { fill: hsl(120 var(--tint-s) var(--tint-l)); }
+.flowsvg .b2 { fill: hsl(295 var(--tint-s) var(--tint-l)); }
+.flowsvg .b3 { fill: hsl(70 var(--tint-s) var(--tint-l)); }
+.flowsvg .b4 { fill: hsl(240 var(--tint-s) var(--tint-l)); }
+.flowsvg .bz { fill: hsl(190 var(--tint-s) var(--tint-l)); }
+.flowsvg .bs { fill: hsl(175 var(--tint-s) var(--tint-l)); }
+.flowsvg .bl { font-family: var(--body); font-size: 15px; fill: var(--fg); }
+.flowsvg .bl.strong { font-weight: 700; }
+.flowsvg .ar { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+.flowsvg .ah { fill: var(--muted); }
+
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Sections" data-spy="a.sec"><ul>
+<li><a class="sec" href="#top">Top</a></li>
+<li class="gap"><a class="sec edge" style="--h: 25" href="#news">What's new</a></li>
+<li><a class="sec edge" style="--h: 215" href="#why">Why this matters</a></li>
+<li><a class="sec edge" style="--h: 150" href="#before">Before you start</a></li>
+<li><a class="sec edge" style="--h: 265" href="#send">What to send</a></li>
+<li><a class="sec edge" style="--h: 335" href="#privacy">Privacy</a></li>
+<li><a class="sec edge" style="--h: 190" href="#ways">Four ways to collect</a></li>
+<li><a class="sec edge" style="--h: 120" href="#way1">Way 1: Richard's tools</a></li>
+<li><a class="sec edge" style="--h: 295" href="#way2">Way 2: AI on your PC</a></li>
+<li><a class="sec edge" style="--h: 70" href="#way3">Way 3: a chat AI</a></li>
+<li><a class="sec edge" style="--h: 240" href="#way4">Way 4: by hand</a></li>
+<li><a class="sec edge" style="--h: 175" href="#sending">How to send it</a></li>
+</ul></nav>
+<main>
+<header id="top">
+  <p class="eyebrow">For PC players &middot; built 2026-12-03</p>
+  <h1>Help Richard Help You</h1>
+  <p class="lede">When a mod does not work the way it should, the mod's author needs a few files from your PC to find out why. This page explains, in plain language, which files to send, where they are and four ways to collect them.</p>
+  <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> &middot; <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
+  <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/">Richard Presents Development Hub</a>.</p>
+</header>
+
+<section id="news" class="cat news" style="--h: 25">
+  <h2>What's new</h2>
+  <ul><li><strong>2026-12-03.</strong> This page is new. It explains how to turn on Papyrus logging, which files a mod author needs, how to hide your Windows user name, and four ways to collect everything into one zip.</li></ul>
+</section>
+
+<section id="why" class="cat" style="--h: 215">
+<h2>Why this matters</h2>
+<p>A mod author cannot see your game. When something goes wrong, the author has only what you send, and a sentence such as "it doesn't work" gives very little to go on.</p><p>Starfield writes down what each mod's scripts did, and it also records which mods you have and in what order they load. Those files usually show the cause within a few minutes of reading.</p><p>Here is an example. A player of Astroneer Reloaded reported that the character Aria was not at New Atlantis. The Papyrus log shows whether the mod's scripts ran and whether they placed her. The load order shows whether another mod changed the same place. The save shows what the game remembers about her.</p>
+</section>
+<section id="before" class="cat" style="--h: 150">
+<h2>Before you start: turn on Papyrus logging</h2>
+<p>Starfield does not write its Papyrus log until you ask it to. Open the file <code>Documents\My Games\Starfield\StarfieldCustom.ini</code> in Notepad and add these lines. If the file does not exist, create it. Then restart the game.</p><pre><code>[Papyrus]
+bEnableLogging=1
+bEnableTrace=1
+bLoadDebugInformation=1</code></pre><p>If you use Mod Organizer 2 with profile-specific INI files, edit the <code>StarfieldCustom.ini</code> in your profile folder instead, because the game reads that copy.</p><p>Many mods, including Richard's, also have a switch named "Show Debug Messages (PC only)" in Settings &gt; Gameplay Options. Turn it on for the mod you are reporting, because it makes the mod's scripts write more detail to the log.</p><p>Now play until the problem happens. Make a hard save by choosing a manual save, not a quicksave or an autosave. Then quit the game completely, back to the desktop. The files are not finished until the game closes.</p>
+</section>
+<section id="send" class="cat" style="--h: 265">
+<h2>What to send and why</h2>
+<p>Send as many of these as you can. The first four matter most.</p><div class="frame"><table><thead><tr><th>What</th><th>Where it is</th><th>Why it helps</th></tr></thead><tbody><tr><th>The Papyrus log</th><td><code>Documents\My Games\Starfield\Logs\Script\Papyrus.0.log</code></td><td>It lists what each mod's scripts did and every script error. Quitting to the main menu starts a new log, so the session you want may be in Papyrus.1.log. Send both when you are not sure.</td></tr><tr><th>Plugins.txt</th><td><code>%LOCALAPPDATA%\Starfield\Plugins.txt</code></td><td>It is your load order, the list of every plugin the game loads and in what order. Mod Organizer 2 keeps its own copy for each profile, so send the one from the profile you play.</td></tr><tr><th>The game INI files</th><td><code>Documents\My Games\Starfield\StarfieldCustom.ini and StarfieldPrefs.ini</code></td><td>They show your settings, including whether Papyrus logging is on and which options you changed.</td></tr><tr><th>Crash logs</th><td><code>Documents\My Games\Starfield\SFSE\Crashlogs, or the folder your crash logger uses</code></td><td>Send these only when the game crashed. The newest one names the plugin or script that was running.</td></tr><tr><th>A save</th><td><code>Documents\My Games\Starfield\Saves</code></td><td>The newest manual save lets the author load your exact situation. A Game Pass save is kept in a container, so unpack it first with XGP-save-extractor (see the note below the table).</td></tr><tr><th>Screenshots</th><td>Your Steam screenshots folder, or any picture you took</td><td>A picture of the problem shows what you see, such as an empty spot where a character should stand.</td></tr><tr><th>Your mod list</th><td>Your mod manager</td><td>Vortex can export its list, and Mod Organizer 2 shows the list in its left pane. Names and versions both help.</td></tr><tr><th>A short note</th><td>A text file or the body of your message</td><td>Write down the game version, the mod's version, whether you play on Steam or Game Pass, whether you use Vortex, Mod Organizer 2 or neither, and whether this is a new game or an older save. Then say what you did, what you expected and what happened.</td></tr></tbody></table></div><p>To open a folder quickly, type its path into the address bar of File Explorer and press Enter. The percent sign and the word LOCALAPPDATA stand for a folder that Windows fills in for you.</p><p>Game Pass saves can be unpacked with <a href="https://github.com/Z1ni/XGP-save-extractor" target="_blank" rel="noopener">XGP-save-extractor</a>.</p>
+</section>
+<section id="privacy" class="cat" style="--h: 335">
+<h2>Privacy: look before you share</h2>
+<p>Logs and crash logs can contain your Windows user name, your computer name and the paths of your folders. A save holds your character's name.</p><p>The hide option in <a href="https://github.com/taosecurity/sf-log-collector" target="_blank" rel="noopener">sf-log-collector</a> (named <code>-Redact</code>) replaces your user name, computer name, user folder and Steam account number in the text files it copies. It does not change saves or screenshots, so look at those yourself.</p><p>Open a few of the text files in Notepad and search for your user name before you post anything in public. You can also send the zip privately, for example in a direct message to the mod author.</p>
+</section>
+<section id="ways" class="cat" style="--h: 190">
+<h2>Four ways to collect everything</h2>
+<p>All four ways end the same way, with one zip file that holds what the author needs. Pick the one that fits you. Way 1 is the quickest.</p><figure class="diagram"><figcaption id="d-ways">Every way ends with one zip file that you send to the mod author.</figcaption><div class="scroll flowsvg"><svg viewBox="0 0 1000 320" role="img" aria-labelledby="d-ways" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
+<rect x="10" y="10" width="380" height="60" rx="8" class="b b1"/><text x="26" y="45" class="bl">Way 1: you run Richard's collector by hand.</text>
+<rect x="10" y="86" width="380" height="60" rx="8" class="b b2"/><text x="26" y="121" class="bl">Way 2: an AI assistant on your PC runs the tools.</text>
+<rect x="10" y="162" width="380" height="60" rx="8" class="b b3"/><text x="26" y="197" class="bl">Way 3: a chat AI guides you through the steps.</text>
+<rect x="10" y="238" width="380" height="60" rx="8" class="b b4"/><text x="26" y="273" class="bl">Way 4: you copy the files yourself with no tools.</text>
+<path d="M392 40 L466 150" class="ar" marker-end="url(#ah)"/>
+<path d="M392 116 L466 154" class="ar" marker-end="url(#ah)"/>
+<path d="M392 192 L466 166" class="ar" marker-end="url(#ah)"/>
+<path d="M392 268 L466 172" class="ar" marker-end="url(#ah)"/>
+<rect x="470" y="125" width="220" height="60" rx="8" class="b bz"/><text x="486" y="160" class="bl strong">All four end with one zip file.</text>
+<path d="M692 155 H746" class="ar" marker-end="url(#ah)"/>
+<rect x="750" y="125" width="240" height="60" rx="8" class="b bs"/><text x="766" y="160" class="bl strong">You send it to the mod author.</text>
+</svg></div></figure>
+</section>
+<section id="way1" class="cat" style="--h: 120">
+<h2>Way 1: use Richard's tools by hand</h2>
+<p><a href="https://github.com/taosecurity/sf-log-collector" target="_blank" rel="noopener">sf-log-collector</a> is a free tool that gathers the files in the table above and puts them in one zip. It needs only Windows 10 or 11 and works with Steam and Game Pass, with Vortex and with Mod Organizer 2.</p><ol><li>Download the newest zip from the <a href="https://github.com/taosecurity/sf-log-collector/releases" target="_blank" rel="noopener">releases page</a> and unzip it anywhere.</li><li>Quit Starfield completely.</li><li>Double-click <code>Collect-StarfieldTestLogs.cmd</code>. The first time, Windows may ask whether to run a file from the internet, so choose Run.</li><li>When it asks what you tested, type a few words, for example the name of the mod and the problem.</li><li>When it asks about saves, type <code>y</code> to add your newest save.</li><li>When it asks about hiding your Windows user name, type <code>y</code>.</li><li>Open <code>Documents\StarfieldLogs</code>. The zip is there, named with the date and your words. Send that zip.</li></ol><p>If you are curious, <a href="https://github.com/taosecurity/papyrus-log-check" target="_blank" rel="noopener">papyrus-log-check</a> can read the same zip and summarize the errors in the Papyrus log in plain words. You do not need it to send your report.</p>
+</section>
+<section id="way2" class="cat" style="--h: 295">
+<h2>Way 2: let an AI assistant run Richard's tools</h2>
+<p>An AI assistant that can run commands on your PC, such as Claude Code, can do Way 1 for you. You can also install the <a href="https://github.com/taosecurity/starfield-agent" target="_blank" rel="noopener">starfield-agent</a> plugin for Claude Code, which adds a skill for reviewing logs. Install it by typing these two lines in Claude Code, one at a time.</p><pre><code>/plugin marketplace add taosecurity/starfield-agent
+/plugin install starfield-agent@starfield-agent</code></pre><ol><li>Quit Starfield completely.</li><li>Copy the prompt below into your assistant. Replace the two parts in square brackets with your own words.</li><li>Read each command the assistant proposes before you allow it to run. An assistant on your PC can change your files, so allow only commands that you understand.</li><li>When it finishes, it tells you where the zip is. Send that zip.</li></ol><pre class="wrap"><code>I need to send a Starfield mod author the files that show what went wrong. Please do the steps below. Show me each command before you run it, and do not upload anything anywhere.
+
+1. Download the newest release of sf-log-collector from https://github.com/taosecurity/sf-log-collector/releases
+   and check it against its checksum file. Unzip it into a new folder.
+2. Read the AGENTS.md file in the repository at that address and follow it.
+3. Make sure Starfield is closed. Run the collector with -NoPrompt -Redact -IncludeSaves and a -Note that says:
+   [the mod's name and what went wrong, in a few words].
+4. Download the newest release of papyrus-log-check from https://github.com/taosecurity/papyrus-log-check/releases
+   and run it on the zip the collector made.
+5. List every line in the Papyrus log that mentions [the mod's name], and every script error.
+6. Tell me the full path of the zip, the version of each tool, and any warning the tools printed.</code></pre>
+</section>
+<section id="way3" class="cat" style="--h: 70">
+<h2>Way 3: ask a chat AI to guide you</h2>
+<p>Any chat AI can walk you through the steps, even one that cannot touch your PC. You do the clicking and the AI explains. Copy this prompt into the chat.</p><pre class="wrap"><code>I play Starfield on a Windows PC, and a mod is not working. I need to collect the files a mod author asks for. Please walk me through it one step at a time, and wait for me to say "done" before you give the next step. I can use only Windows File Explorer and Notepad, with no other tools.
+
+1. Show me how to turn on Papyrus logging by adding these lines to Documents\My Games\Starfield\StarfieldCustom.ini (creating the file if needed):
+   [Papyrus]
+   bEnableLogging=1
+   bEnableTrace=1
+   bLoadDebugInformation=1
+2. Tell me to restart the game, play until the problem happens, make a manual save, and quit completely.
+3. Help me find each of these files and copy it into one new folder on my Desktop named StarfieldReport:
+   the newest Papyrus.0.log and Papyrus.1.log from Documents\My Games\Starfield\Logs\Script, Plugins.txt from %LOCALAPPDATA%\Starfield, StarfieldCustom.ini and StarfieldPrefs.ini from Documents\My Games\Starfield, any crash logs, my newest manual save from Documents\My Games\Starfield\Saves, and screenshots of the problem.
+4. Help me write a short text file in that folder with my game version, the mod's version, Steam or Game Pass, my mod manager, whether this is a new game, what I did, what I expected and what happened.
+5. Show me how to right-click the folder and make a ZIP file, and where the zip ends up.</code></pre><p><strong>Be careful what you paste back.</strong> Do not paste logs, saves or file contents into a chat AI unless you are comfortable sharing them with that service. If you do paste a log, first search it for your Windows user name and your computer name, and remove them.</p>
+</section>
+<section id="way4" class="cat" style="--h: 240">
+<h2>Way 4: do it all by hand</h2>
+<p>You need no tools at all. This takes about ten minutes.</p><ol><li>Turn on Papyrus logging as described in the section above. Play until the problem happens, make a manual save and quit the game completely.</li><li>On your Desktop, right-click an empty spot, choose New, then Folder, and name it <code>StarfieldReport</code>.</li><li>Open File Explorer. Click the address bar at the top, type the first path from the table, for example <code>%LOCALAPPDATA%\Starfield</code>, and press Enter.</li><li>Copy the file the table names (here, <code>Plugins.txt</code>) into your <code>StarfieldReport</code> folder. Repeat this step for each row of the table. Skip the rows that do not apply to you.</li><li>Add a text file named <code>note.txt</code> with the details from the last row of the table.</li><li>Right-click the <code>StarfieldReport</code> folder. In Windows 10 choose Send to, then Compressed (zipped) folder. In Windows 11 choose Compress to, then ZIP file.</li><li>The zip appears next to the folder on your Desktop. Send that zip.</li></ol>
+</section>
+<section id="sending" class="cat" style="--h: 175">
+<h2>How to send it</h2>
+<ul><li>Post in the Bugs tab or in the comments on the mod's page on Nexus Mods. State which mod you mean and which version you installed.</li><li>If the mod has a GitHub repository, open an issue there. Its page says whether it has one.</li><li>Attach the zip when the site allows it. When it does not, upload the zip to OneDrive or Google Drive, set the link so that anyone with the link can view it, and paste the link in your message.</li><li>If you would rather not share the files in public, say so, and ask the author for a private way to send them.</li></ul><p>A good report names the mod and its version, says what you expected and what happened, and says when it started. You do not need to know the cause.</p>
+</section>
+
+<footer>
+  <p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p>
+  <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.</p>
+  <p>The source is at <a href="https://github.com/taosecurity/starfield-help-richard-help-you" target="_blank" rel="noopener">github.com/taosecurity/starfield-help-richard-help-you</a>.</p>
+</footer>
+</main>
+</div>
+<script>
+/* Menu highlight (2026-11-29)
+   Lights the menu link of the section in view. It is the same script on every Richard Presents page. Inline it in a <script> at the end of <body>;
+   it has no dependencies and changes nothing but the links' "active" class and aria-current.
+
+   Settings, as attributes on the menu element (all optional):
+     data-spy="a.sec"      which links inside the menu take part (default: every a[href^="#"]). The hub uses
+                           a.sec so the indented card links never light up.
+     data-spy-line="100"   how far from the top of the window, in px, a section's top must reach to count as
+                           "in view" (default 100). Keep it larger than the sections' scroll-margin-top, so a
+                           menu click always lights the section it jumped to.
+   The menu element is the first element with a data-spy attribute, or else the first .toc.
+
+   window.houseSpy.refresh() asks for a fresh check. The script already rechecks after scrolling, resizing,
+   an address-bar change, any change in the page's size (a search that hides rows or sections, a fold that
+   opens, a chart that draws) and any change to a section's hidden, class or style attribute, so a page
+   rarely needs it. */
+(function () {
+  'use strict';
+  // At the end of <body> it starts at once; anywhere earlier it waits for the page to be parsed.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  function start() {
+    var menu = document.querySelector('[data-spy]') || document.querySelector('.toc');
+    if (!menu) return;
+    var sel = menu.getAttribute('data-spy') || 'a[href^="#"]';
+    var line = parseFloat(menu.getAttribute('data-spy-line'));
+    if (!(line >= 0)) line = 100;
+    var found;
+    try { found = [].slice.call(menu.querySelectorAll(sel)); } catch (err) { return; }   // a bad selector turns it off, quietly
+
+    function byId(raw) {   // an id as written, or as the address bar percent-encodes it
+      var el = document.getElementById(raw);
+      if (!el) { try { el = document.getElementById(decodeURIComponent(raw)); } catch (err) { el = null; } }
+      return el;
+    }
+    var pairs = [], targets = [];   // pairs: each taking-part link and its section; targets: the sections, in page order
+    found.forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      var t = byId(href.slice(1));
+      if (!t) return;
+      pairs.push({ a: a, t: t });
+      if (targets.indexOf(t) < 0) targets.push(t);
+    });
+    if (!targets.length) return;
+    targets.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });   // 4 = y follows x
+
+    // A section a search or filter has hidden (display: none, on itself or a parent) has no boxes; it is never lit.
+    function shown(t) { return t.getClientRects().length > 0; }
+
+    // The section the address bar points at (a menu click, Back/Forward or a shared link sets it), if it is on screen.
+    // The hash may name the section itself or anything inside it.
+    function hashSection(vis) {
+      var el = location.hash.length > 1 ? byId(location.hash.slice(1)) : null;
+      while (el && vis.indexOf(el) < 0) el = el.parentElement;
+      if (!el) return null;
+      var r = el.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > 0 ? el : null;
+    }
+
+    var current, queued = false;   // current starts undefined, so the first check always sets the links
+    function update() {
+      queued = false;
+      var vis = targets.filter(shown), cur = null;
+      if (vis.length) {
+        cur = vis[0];
+        for (var i = 0; i < vis.length; i++) { if (vis[i].getBoundingClientRect().top <= line) cur = vis[i]; }
+        // At the very bottom the sections near the end can't reach the line: light the one the reader jumped to if it
+        // is on screen, else the last one. Not when the whole page fits.
+        var h = document.documentElement.scrollHeight;
+        var bottom = h > window.innerHeight && Math.ceil(window.innerHeight + window.scrollY) >= h - 4;
+        if (bottom) {
+          // only a jump to a section after the one at the line counts; an old jump the reader scrolled past doesn't
+          var jumped = hashSection(vis);
+          cur = jumped && vis.indexOf(jumped) > vis.indexOf(cur) ? jumped : vis[vis.length - 1];
+        }
+      }
+      if (cur === current) return;
+      current = cur;
+      pairs.forEach(function (p) {
+        var on = p.t === cur;
+        p.a.classList.toggle('active', on);
+        if (on) p.a.setAttribute('aria-current', 'location'); else p.a.removeAttribute('aria-current');
+      });
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+
+    window.addEventListener('hashchange', queue);
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    if ('ResizeObserver' in window) new ResizeObserver(queue).observe(document.body);
+    if ('MutationObserver' in window) {
+      var mo = new MutationObserver(queue);
+      targets.forEach(function (t) { mo.observe(t, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); });
+    }
+    window.houseSpy = { refresh: queue };
+    update();
+  }
+})();
+
+</script>
+</body>
+</html>
