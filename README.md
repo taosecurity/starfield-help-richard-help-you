@@ -22,7 +22,7 @@ run that added the newest save ends like this (from sf-log-collector's own READM
 made-up test setup):
 
     Done.
-      Package : C:\Users\<you>\Documents\StarfieldLogs\StarfieldLogs-20261120-153652-quest-stuck-at-step-3.zip
+      Package : %USERPROFILE%\Documents\StarfieldLogs\StarfieldLogs-20261120-153652-quest-stuck-at-step-3.zip
       Size    : 0.0 MB, 12 files
       Contents: papyrus 3, gameIni 2, sfseLogs 1, crashLogger 1, pluginsTxt 1, pluginIni 1, consoleTranscripts 1, screenshots 1, saves 1
 
