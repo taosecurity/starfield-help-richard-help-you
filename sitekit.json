@@ -18,12 +18,12 @@
   "assets/spy.4c040438c5.js",
   "index.html"
  ],
- "fingerprint": "sha256:5e6bf7ea78d17549ec223bd18b52fc481dd79e36843ddb3039eaac74ae6ea4ba",
+ "fingerprint": "sha256:4df3f491b2acec6316577b5785ed9174bee3c4720eb5aa367556be5311395c9d",
  "kit": "1",
  "pages": {
   "index.html": {
    "date": "2026-12-17",
-   "hash": "59188c0715aaec69c7a5bc5ad5afc008082058ac3ace85e9cc9a7a91aab33e78"
+   "hash": "6a6a6e4093ecc6c18319182f30ca27b16f836e53b38965aecc512c8313cb3a54"
   }
  },
  "schema": 1
