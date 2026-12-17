@@ -1,0 +1,28 @@
+main > .lead { display: grid; gap: 28px; min-width: 0; }
+.frame { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; font-size: 13px; background: var(--panel2); }
+tr:last-child td { border-bottom: 0; }
+code { font: 13px var(--mono); background: var(--panel2); padding: 1px 4px; border-radius: 4px; }
+pre { margin: 0; padding: 10px 12px; overflow-x: auto; border-radius: 8px; border: 1px solid var(--line);
+  font: 13px/1.5 var(--mono); }
+pre code { padding: 0; white-space: pre; }
+pre.wrap code { white-space: pre-wrap; overflow-wrap: anywhere; }
+section.cat ol, section.cat ul { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
+.diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid;
+  gap: 10px; min-width: 0; margin: 0; }
+.diagram figcaption { font-weight: 600; font-size: 14px; }
+.scroll { overflow-x: auto; min-width: 0; }
+.flowsvg svg { display: block; width: 100%; min-width: 760px; height: auto; }
+.flowsvg .b { stroke: var(--line); stroke-width: 1; }
+.flowsvg .b1 { fill: hsl(120 var(--tint-s) var(--tint-l)); }
+.flowsvg .b2 { fill: hsl(295 var(--tint-s) var(--tint-l)); }
+.flowsvg .b3 { fill: hsl(70 var(--tint-s) var(--tint-l)); }
+.flowsvg .b4 { fill: hsl(240 var(--tint-s) var(--tint-l)); }
+.flowsvg .bz { fill: hsl(190 var(--tint-s) var(--tint-l)); }
+.flowsvg .bs { fill: hsl(175 var(--tint-s) var(--tint-l)); }
+.flowsvg .bl { font-family: var(--body); font-size: 15px; fill: var(--fg); }
+.flowsvg .bl.strong { font-weight: 700; }
+.flowsvg .ar { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+.flowsvg .ah { fill: var(--muted); }
