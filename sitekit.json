@@ -1,11 +1,11 @@
 {
  "assets": {
   "help.css": "assets/help.4fd2f5d2f2.css",
-  "house.css": "assets/house.71140af6c6.css",
+  "house.css": "assets/house.4824be4232.css",
   "kit.css": "assets/kit.bca1a2c808.css",
   "kit.js": "assets/kit.fe2c1f35d0.js",
   "menu-toggle.js": "assets/menu-toggle.e253f69054.js",
-  "spy.js": "assets/spy.46628c2037.js"
+  "spy.js": "assets/spy.816fc8aeaf.js"
  },
  "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
  "facts": {
@@ -17,19 +17,19 @@
  "files": [
   ".nojekyll",
   "assets/help.4fd2f5d2f2.css",
-  "assets/house.71140af6c6.css",
+  "assets/house.4824be4232.css",
   "assets/kit.bca1a2c808.css",
   "assets/kit.fe2c1f35d0.js",
   "assets/menu-toggle.e253f69054.js",
-  "assets/spy.46628c2037.js",
+  "assets/spy.816fc8aeaf.js",
   "index.html"
  ],
- "fingerprint": "sha256:357d4f3665f2694aa8999f8d7e5b7f51225722b473e603020bc4ea70bd2d57a8",
+ "fingerprint": "sha256:fe83a0d226b09ff94d86e78be0026a962192f2c75ad774afb38e3ba1ca9ee4fe",
  "kit": "1",
  "pages": {
   "index.html": {
    "date": "2026-12-24",
-   "hash": "858a8330266d7964c0abaf03e41d81a136815d3ac5b13f3b2c792f7947e3ac42"
+   "hash": "aaad85259af25eed087ddcd6802587f2d4193fdea2d8413649ce6c992a033d38"
   }
  },
  "schema": 1
