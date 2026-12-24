@@ -38,12 +38,14 @@ made-up test setup):
 
 The page links to [sf-log-collector](https://github.com/taosecurity/sf-log-collector), [papyrus-log-check](https://github.com/taosecurity/papyrus-log-check), [starfield-agent](https://github.com/taosecurity/starfield-agent) and [XGP-save-extractor](https://github.com/Z1ni/XGP-save-extractor).
 
-Found a mistake? Open an issue: https://github.com/taosecurity/starfield-help-richard-help-you/issues
+## Found a mistake?
 
-## Credits and License
+Open an issue: https://github.com/taosecurity/starfield-help-richard-help-you/issues
+
+## Credits and license
 
 Richard Bejtlich of [Richard Presents Starfield Essentials](https://www.youtube.com/@RichardBejtlich) made this page. It was built with Claude Code. More Starfield tools and references are on the [Richard Presents Development Hub](https://taosecurity.github.io/).
 
 This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.
 
-The page is `index.html`, with its styles and scripts in `assets/` and no external dependencies. It is MIT licensed; see [LICENSE](LICENSE).
+The page is `index.html`, with its styles and scripts in `assets/` and no external dependencies. It is MIT licensed; see [LICENSE](LICENSE). Starfield and its names, text and data belong to their owners.
