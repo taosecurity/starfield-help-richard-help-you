@@ -8,6 +8,12 @@
   "spy.js": "assets/spy.4c040438c5.js"
  },
  "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
+ "facts": {
+  "counts": [
+   "4 ways"
+  ],
+  "game": ""
+ },
  "files": [
   ".nojekyll",
   "assets/help.4fd2f5d2f2.css",
@@ -18,12 +24,12 @@
   "assets/spy.4c040438c5.js",
   "index.html"
  ],
- "fingerprint": "sha256:3a07136f64202e0c8ddbf50ceb5d8019bd84a50306a0746d620fc455ee8c755c",
+ "fingerprint": "sha256:89394aa9d7fe4e13ab392cb3987109d14be49853c0f18748bd2a8adfcc681e8a",
  "kit": "1",
  "pages": {
   "index.html": {
-   "date": "2026-12-21",
-   "hash": "03e7ca5926b6ad645d968d03b6247b2d5b55f627a966cf0758109ca872638a99"
+   "date": "2026-12-24",
+   "hash": "2b16fed723e3cb11679186ed5ec37318ae118b75f417a2fd9d472c3091a998c5"
   }
  },
  "schema": 1
